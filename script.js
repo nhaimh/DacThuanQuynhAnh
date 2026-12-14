@@ -75,12 +75,17 @@
     }
 
     if (curveEl && page3) {
-      if (atBottom) {
+      const curveRect = curveEl.getBoundingClientRect();
+      if (curveRect.top >= vh + 10) {
+        curveEl.style.transition = 'none';
+        curveEl.style.setProperty('--curve-hide', '100%');
+        void curveEl.offsetHeight;
+        curveEl.style.transition = '';
+      } else if (atBottom) {
         curveEl.style.setProperty('--curve-hide', '0%');
       } else {
-        const curveRect = curveEl.getBoundingClientRect();
-        const startY = vh * 0.85;
-        const totalTravel = Math.max(1, curveRect.height * 0.72);
+        const startY = vh * 0.8;
+        const totalTravel = Math.max(1, curveRect.height * 0.95);
         const progress = Math.min(
           1,
           Math.max(0, (startY - curveRect.top) / totalTravel)
