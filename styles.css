@@ -574,6 +574,28 @@ h2 {
   height: auto;
 }
 
+.t3-curve-end-heart {
+  position: absolute;
+  left: calc(177.5 * var(--s));
+  top: calc(940.5 * var(--s));
+  width: calc(15 * var(--s));
+  height: calc(13.1 * var(--s));
+  pointer-events: none;
+  z-index: 2;
+}
+
+.t3-curve-end-heart-tilt {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: rotate(24deg);
+}
+
+.t3-curve-end-heart img {
+  width: 100%;
+  height: auto;
+}
+
 /* Timeline steps */
 .t3-step {
   position: absolute;
@@ -598,7 +620,7 @@ h2 {
 .t3-step-3 {
   left: calc(149 * var(--s));
   top: calc(829 * var(--s));
-  width: calc(187 * var(--s));
+  width: calc(235 * var(--s));
   height: calc(82 * var(--s));
 }
 
@@ -662,7 +684,12 @@ h2 {
 /* Step 3: 18h00 */
 .t3-time-3 { left: calc(1 * var(--s)); top: 0; }
 .t3-label-3 { left: calc(1 * var(--s)); top: calc(23 * var(--s)); }
-.t3-desc-3 { left: 0; top: calc(47 * var(--s)); width: calc(187 * var(--s)); }
+.t3-desc-3 {
+  left: 0;
+  top: calc(47 * var(--s));
+  width: calc(235 * var(--s));
+  white-space: nowrap;
+}
 .t3-icon-heart {
   left: calc(119 * var(--s));
   top: calc(9 * var(--s));
@@ -701,6 +728,10 @@ h2 {
 
 .js-ready [data-reveal="zoom-soft"] {
   transform: translate3d(0, calc(28 * var(--s)), 0) scale(1.06);
+}
+
+.js-ready [data-reveal="pop"] {
+  transform: scale(0.35);
 }
 
 .js-ready [data-reveal].is-visible {
