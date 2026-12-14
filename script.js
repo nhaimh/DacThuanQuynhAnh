@@ -113,3 +113,66 @@
     });
   });
 })();
+
+(() => {
+  const audio = document.getElementById('bg-music');
+  const toggleBtn = document.getElementById('music-toggle');
+  if (!audio || !toggleBtn) return;
+
+  audio.volume = 0.75;
+  let userPaused = false;
+
+  const syncMusicUI = () => {
+    const isPlaying = !audio.paused && !audio.ended;
+    toggleBtn.classList.toggle('is-playing', isPlaying);
+    toggleBtn.setAttribute('aria-pressed', String(isPlaying));
+    toggleBtn.setAttribute('aria-label', isPlaying ? 'Tắt nhạc nền' : 'Bật nhạc nền');
+  };
+
+  audio.addEventListener('play', syncMusicUI);
+  audio.addEventListener('pause', syncMusicUI);
+  syncMusicUI();
+
+  const unlockEvents = ['pointerdown', 'touchstart', 'keydown'];
+
+  const removeUnlockListeners = () => {
+    unlockEvents.forEach((evt) => {
+      document.removeEventListener(evt, handleFirstInteraction, true);
+    });
+  };
+
+  function handleFirstInteraction(event) {
+    if (toggleBtn.contains(event.target)) return;
+    removeUnlockListeners();
+    if (!userPaused && audio.paused) {
+      audio.play().catch(() => {});
+    }
+  }
+
+  const tryPlay = () => {
+    const playPromise = audio.play();
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch(() => {
+        unlockEvents.forEach((evt) => {
+          document.addEventListener(evt, handleFirstInteraction, {
+            capture: true,
+            passive: true,
+          });
+        });
+      });
+    }
+  };
+
+  toggleBtn.addEventListener('click', () => {
+    removeUnlockListeners();
+    if (audio.paused) {
+      userPaused = false;
+      audio.play().catch(() => {});
+    } else {
+      userPaused = true;
+      audio.pause();
+    }
+  });
+
+  tryPlay();
+})();

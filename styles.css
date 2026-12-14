@@ -389,6 +389,7 @@ h2 {
    ========================================================= */
 .page-3 {
   background-color: var(--bg-ivory);
+  height: calc(1040 * var(--s));
 }
 
 .t3-quote-block {
@@ -730,6 +731,93 @@ h2 {
   }
 }
 
+/* =========================================================
+   Floating Background Music Toggle
+   ========================================================= */
+.music-toggle {
+  position: fixed;
+  right: max(16px, calc((100vw - 440px) / 2 + 16px));
+  bottom: max(18px, env(safe-area-inset-bottom, 18px));
+  z-index: 50;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 254, 246, 0.78);
+  background: rgba(108, 11, 32, 0.88);
+  color: var(--bg-ivory);
+  box-shadow: 0 6px 20px rgba(108, 11, 32, 0.3);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.music-toggle:hover {
+  transform: scale(1.06);
+  background: rgba(108, 11, 32, 0.96);
+}
+
+.music-toggle:active {
+  transform: scale(0.95);
+}
+
+.music-toggle:focus-visible {
+  outline: 2px solid var(--bg-ivory);
+  outline-offset: 3px;
+}
+
+.music-toggle .icon-music-on {
+  display: none;
+}
+
+.music-toggle .icon-music-off {
+  display: block;
+}
+
+.music-toggle.is-playing .icon-music-on {
+  display: block;
+  animation: musicSpin 7s linear infinite;
+}
+
+.music-toggle.is-playing .icon-music-off {
+  display: none;
+}
+
+.music-toggle.is-playing::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(108, 11, 32, 0.55);
+  pointer-events: none;
+  animation: musicPulse 2.2s ease-out infinite;
+}
+
+@keyframes musicSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes musicPulse {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -750,7 +838,9 @@ h2 {
   }
 
   .pulse-heart,
-  .t2-hand-icon {
+  .t2-hand-icon,
+  .music-toggle.is-playing .icon-music-on,
+  .music-toggle.is-playing::after {
     animation: none !important;
   }
 }
